@@ -1,0 +1,63 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+
+// Get route example
+Route::get('/', function () {
+    return view('home');
+});
+
+// Parameters using routes
+// Route::get('/portfolio/{firstname}/{lastname}', function ($firstname, $lastname) {
+//     return $firstname . " " . $lastname;
+// });
+
+//  Named Routes
+// Route::get('/test', function() {
+//    return "This is a test!";
+// })->name("testpage");
+
+// Grouped Routes (Portfolio related routes)
+// Route::get('/portfolio', function () {
+//     return view('portfolio');
+// });
+
+// Route::prefix("portfolio")->group(function () {
+//       Route::get('/company', function () {
+//       return view('company');
+//       });
+
+//      Route::get('/organization', function () {
+//      return view('organization');
+//      });
+// });
+
+
+// POST route example
+// Route::post("/formsubmitted", function() {
+//     return "Form Submitted";
+// })->name('formsubmitted');
+
+
+// POST route example Grabbing data
+Route::post("/formsubmitted", function(Request $request) {
+
+     $request->validate([
+          'fullname' => 'required|min:3|max:30',
+          'email' => 'required|min:3|max:30|email',
+     ]);
+
+
+      $fullname = $request->input("fullname");
+      $email = $request->input("email");
+
+      return "Your full name is $fullname, and your Email is $email!";
+    //   return "Your full name is ${request->input('fullname')}, and your Email is {$(request->input('email')}!";
+})->name('formsubmitted');
+
+
+
+
+
+
